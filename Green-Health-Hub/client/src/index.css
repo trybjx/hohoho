@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  /* Natural, calming green palette */
+  --background: 120 20% 99%;
+  --foreground: 140 30% 15%;
+  
+  --primary: 142 45% 45%;
+  --primary-foreground: 140 10% 98%;
+  
+  --secondary: 140 30% 94%;
+  --secondary-foreground: 142 45% 35%;
+  
+  --muted: 140 20% 96%;
+  --muted-foreground: 140 15% 50%;
+  
+  --accent: 35 80% 65%; /* Warm accent (orange/peach) for call to actions */
+  --accent-foreground: 30 40% 15%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --border: 140 20% 90%;
+  --input: 140 20% 90%;
+  --ring: 142 45% 45%;
+  
+  --radius: 1rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-xl;
+  }
+}
